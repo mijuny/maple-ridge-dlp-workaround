@@ -1,0 +1,3 @@
+# Intel Maple Ridge 4C (JHL8540) bridge, 8086:1136.
+# The helper masks DLP only on the PCIe upstream port. See README.md.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x1136", RUN+="/usr/local/sbin/maple-ridge-mask-dlp %k"

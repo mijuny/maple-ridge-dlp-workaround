@@ -1,0 +1,27 @@
+#!/bin/bash
+# Mask the PCIe Data Link Protocol Error (DLP) bit in the AER
+# Uncorrectable Error Mask register. Target: Intel Maple Ridge (JHL8540)
+# upstream ports.
+#
+# Usage: maple-ridge-mask-dlp <pci-address>     (called by the udev rule)
+#
+# Only acts on the PCIe upstream port (port type 5). The script skips the
+# downstream bridges, which share the same device ID.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+tag=maple-ridge-mask-dlp
+dev=${1:?pci address}
+
+t=$(setpci -s "$dev" CAP_EXP+2.w 2>/dev/null) || exit 0
+[ $(( (0x${t:-0} >> 4) & 0xf )) -eq 5 ] || exit 0
+
+if ! setpci -s "$dev" ECAP_AER+8.l=00000010:00000010 2>/dev/null; then
+  logger -t "$tag" "no AER capability on $dev, not masked"
+  exit 0
+fi
+m=$(setpci -s "$dev" ECAP_AER+8.l)
+if [ $(( 0x${m:-0} & 0x10 )) -ne 0 ]; then
+  logger -t "$tag" "masked DLP on $dev (UEMsk=$m)"
+else
+  logger -t "$tag" "FAILED to mask DLP on $dev (UEMsk=$m)"
+  exit 1
+fi

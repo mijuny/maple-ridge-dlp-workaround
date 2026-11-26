@@ -1,0 +1,14 @@
+# Kernel log at the moment of the fatal error (Gen3 x4, card upstream port 06:00.0 behind root port 00:1c.4).
+# Two-way thunderbolt-net load. Hostname removed.
+Nov 23 18:24:56 kernel: pcieport 0000:00:1c.4: AER: Uncorrectable (Fatal) error message received from 0000:06:00.0
+Nov 23 18:24:56 kernel: pcieport 0000:06:00.0: AER: PCIe Bus Error: severity=Uncorrectable (Fatal), type=Inaccessible, (Unregistered Agent ID)
+Nov 23 18:24:57 kernel: thunderbolt 0000:08:00.0: AER: can't recover (no error_detected callback)
+Nov 23 18:24:57 kernel: xhci_hcd 0000:3f:00.0: AER: can't recover (no error_detected callback)
+Nov 23 18:24:57 kernel: pcieport 0000:00:1c.4: AER: Root Port link has been reset (0)
+Nov 23 18:24:57 kernel: pcieport 0000:0a:01.0: pciehp: pcie_do_write_cmd: no response from device
+Nov 23 18:24:57 kernel: pcieport 0000:0a:02.0: pciehp: pcie_do_write_cmd: no response from device
+Nov 23 18:24:57 kernel: pcieport 0000:0a:03.0: pciehp: pcie_do_write_cmd: no response from device
+Nov 23 18:24:57 kernel: pcieport 0000:00:1c.4: AER: device recovery failed
+Nov 23 18:24:57 kernel: pcieport 0000:0a:00.0: Unable to change power state from D0 to D3hot, device inaccessible
+Nov 23 18:24:57 kernel: pcieport 0000:0a:01.0: Unable to change power state from D0 to D3hot, device inaccessible
+Nov 23 18:24:57 kernel: pcieport 0000:0a:04.0: Unable to change power state from D0 to D3hot, device inaccessible

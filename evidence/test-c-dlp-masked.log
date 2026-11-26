@@ -1,0 +1,19 @@
+# Test C: DLP masked, two-way thunderbolt-net for 10 minutes. One sample every 2 s.
+# vid08 = NHI vendor ID (ffff = card dead). ues06 = UESta on the upstream port (00000010 = DLP seen, masked).
+# cor06/fat06 = kernel AER counters (correctable/fatal) for the upstream port.
+19:36:27 rx=1422MB/s tx=1487MB/s vid08=8086 ues06=00000000 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:29 rx=1985MB/s tx=1529MB/s vid08=8086 ues06=00000000 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:31 rx=2118MB/s tx=1453MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:33 rx=2118MB/s tx=1236MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:35 rx=2037MB/s tx=1332MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:37 rx=2039MB/s tx=1478MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:39 rx=2085MB/s tx=1436MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:41 rx=1870MB/s tx=1480MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:43 rx=2056MB/s tx=1409MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+19:36:45 rx=2204MB/s tx=1266MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=0 fat06=0
+...
+19:46:17 rx=2148MB/s tx=899MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=7 fat06=0
+19:46:19 rx=1915MB/s tx=1200MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=7 fat06=0
+19:46:21 rx=2113MB/s tx=1003MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=7 fat06=0
+19:46:23 rx=2124MB/s tx=981MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=7 fat06=0
+19:46:25 rx=1373MB/s tx=994MB/s vid08=8086 ues06=00000010 ces06=00000000 lnk=3043 cor06=7 fat06=0
