@@ -147,6 +147,29 @@ Remove the workaround if you replace the card, or if a firmware update fixes the
 - As of November 2026, Gigabyte publishes no NVM newer than 32.0 for this card, on its support page or on LVFS.
 - Do not flash another vendor's NVM image onto the card. One report shows that it overwrites the controller's vendor and device identity ([fangl.ing](https://fangl.ing/post/5B64EE61-E120-4090-BB0E-F9A1B0BBE37B/)). A bad image can leave the controller unusable without an external SPI programmer.
 
+## Separate issue: no host-to-host link with an Apple Silicon Mac
+
+This is not caused by DLP, and the mask does not change it. We list it here because it affects the same card.
+
+Thunderbolt networking between this card and a MacBook Pro (M2 Max, macOS 26.4.1) does not work. The link trains on one lane at 20 Gb/s. The kernel then asks the Mac for its XDomain properties, gets no answer, and gives up:
+
+```
+thunderbolt 0-503: requesting remote properties
+thunderbolt 0-503: failed to request remote properties, retrying
+thunderbolt 0-503: failed read XDomain properties from <mac-uuid>
+thunderbolt 0-503: discovery failed, stopping handshake
+```
+
+The same happened with the Mac connected directly and through a Thunderbolt hub. The cable, the Mac's ports and macOS's Thunderbolt Bridge all work:
+
+| Pair | Link | Result |
+|---|---|---|
+| This card ↔ Linux laptop (Intel Core Ultra 200, software connection manager) | 20 Gb/s, 1 lane | Works, about 1.5 GB/s over ssh |
+| Linux laptop ↔ Mac | 40 Gb/s, 2 lanes | Works |
+| This card ↔ Mac | 20 Gb/s, 1 lane | No peer, no `thunderbolt0` |
+
+So the failure needs this card's firmware connection manager (NVM 32.0) on one side and the Mac on the other. Older reports show a Titan Ridge card in firmware mode working with an M1 Mac, so this may be specific to Maple Ridge or to this NVM.
+
 ## Related reports
 
 We found no exact public duplicate. These are close:
